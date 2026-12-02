@@ -1,0 +1,72 @@
+{
+  "title": "The TLS handshake",
+  "body": "HTTPS encrypts the conversation. Watch two computers agree on a secret in the open, and see what an expired certificate does.",
+  "notice": "With the toggle on, the browser refuses to continue: a certificate is how you know you reached the right server.",
+  "controls": {
+    "expired": {
+      "label": "The server's certificate has expired"
+    }
+  },
+  "steps": {
+    "plain": {
+      "short": "Plain",
+      "title": "Without TLS, everyone can read it",
+      "body": "Plain HTTP travels as readable text, so any network along the way could read or change it. TLS fixes that on top of TCP.",
+      "changed": "Encryption: none"
+    },
+    "hello": {
+      "short": "HELLO",
+      "title": "HELLO: the browser starts",
+      "body": "The browser lists the encryption methods it supports and sends a random number.",
+      "changed": "Round trips: 0"
+    },
+    "cert": {
+      "short": "CERT",
+      "title": "CERT: the server shows its ID",
+      "body": "The server picks a method and sends its certificate: a signed document saying I am example.org.",
+      "changed": "Round trips: 1"
+    },
+    "verify": {
+      "short": "Verify",
+      "title": "The browser checks the ID",
+      "body": "The certificate was signed by an authority the browser trusts, the name matches, and it is still valid. Everything checks out.",
+      "changed": "Certificate: trusted"
+    },
+    "verifyBad": {
+      "short": "Expired",
+      "title": "The certificate has expired",
+      "body": "The signature is fine, but the certificate's end date has passed. The browser cannot be sure this is the real server.",
+      "changed": "Certificate: expired"
+    },
+    "warn": {
+      "short": "Alert",
+      "title": "The browser stops",
+      "body": "It sends an alert and shows a big warning page instead of loading the site.",
+      "changed": "Connection refused"
+    },
+    "stop": {
+      "short": "Lesson",
+      "title": "Never click through warnings",
+      "body": "An expired certificate is usually a lazy admin, but the same warning appears when someone is impersonating the site, and the browser cannot tell which.",
+      "changed": "Not secure"
+    },
+    "key": {
+      "short": "KEY",
+      "title": "KEY: share a secret",
+      "body": "The browser makes a secret key, locks it so only the server can open it, and sends it. Eavesdroppers see only the locked box.",
+      "changed": "Key sent"
+    },
+    "done": {
+      "short": "DONE",
+      "title": "DONE: both sides can encrypt",
+      "body": "Both computers now share a secret that was never sent in the open. After {{rtt}} ms of setup, everything that follows is encrypted.",
+      "changed": "Encrypted: 100%"
+    },
+    "data": {
+      "short": "Data",
+      "title": "Encrypted data flows",
+      "body": "The request and the page now travel as scrambled bytes. Anyone watching sees only noise.",
+      "changed": "Secure connection"
+    }
+  }
+}

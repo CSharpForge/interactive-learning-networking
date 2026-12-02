@@ -1,0 +1,58 @@
+{
+  "title": "The journey of a web request",
+  "body": "Follow one request from your laptop to a web server and back, hop by hop, and see where the milliseconds go.",
+  "notice": "Move the server far away and only the last hop changes: distance, not your Wi-Fi, usually sets the delay.",
+  "controls": {
+    "server": {
+      "label": "Where is the server?",
+      "options": {
+        "near": "Nearby",
+        "far": "Far away (other continent)"
+      }
+    }
+  },
+  "steps": {
+    "click": {
+      "short": "Click",
+      "title": "You open a web address",
+      "body": "You type an address and press Enter. Your laptop turns it into a request: a small message asking the server for a page.",
+      "changed": "Request created"
+    },
+    "router": {
+      "short": "Router",
+      "title": "Wi-Fi carries it to your router",
+      "body": "The packet travels over Wi-Fi to your home router, the doorway out of your network. That hop takes only a couple of milliseconds.",
+      "changed": "Hops: 1"
+    },
+    "isp": {
+      "short": "Provider",
+      "title": "Your provider takes over",
+      "body": "The router hands the packet to your internet provider over a cable or fibre line. Providers connect many homes to the wider internet.",
+      "changed": "Hops: 2"
+    },
+    "core": {
+      "short": "Backbone",
+      "title": "Across the backbone",
+      "body": "Big routers owned by many companies pass the packet along, each choosing the next step. No single computer knows the whole route.",
+      "changed": "Hops: 3"
+    },
+    "server": {
+      "short": "Server",
+      "title": "A server receives it",
+      "body": "After {{hops}} hops and {{oneWay}} ms, the packet reaches the web server. The last hop alone took {{last}} ms.",
+      "changed": "One way: {{oneWay}} ms"
+    },
+    "reply": {
+      "short": "Reply",
+      "title": "The page comes back",
+      "body": "The server answers with the page. The reply travels the same road in the other direction.",
+      "changed": "Reply on its way"
+    },
+    "home": {
+      "short": "Home",
+      "title": "A round trip ends",
+      "body": "The whole trip took {{rtt}} ms. One page needs many requests like this, so every millisecond counts.",
+      "changed": "Round trip: {{rtt}} ms"
+    }
+  }
+}

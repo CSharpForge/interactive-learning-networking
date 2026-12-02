@@ -1,0 +1,66 @@
+{
+  "title": "How DNS finds a name",
+  "body": "Computers need numbers, people use names. Follow a lookup through the chain of servers, then turn the cache on.",
+  "notice": "With the answer cached, the lookup is one short hop instead of four.",
+  "controls": {
+    "cached": {
+      "label": "Answer already cached"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "You ask for example.org",
+      "body": "Your device asks its DNS resolver, usually run by your provider: what is the address of example.org?",
+      "changed": "Question sent"
+    },
+    "miss": {
+      "short": "Miss",
+      "title": "The resolver has no answer",
+      "body": "It checks its cache and finds nothing, so it will ask around on your behalf.",
+      "changed": "Cache miss"
+    },
+    "root": {
+      "short": "Root",
+      "title": "Ask a root server",
+      "body": "Root servers do not know example.org, but they know who handles .org, and say so.",
+      "changed": "Referred to .org"
+    },
+    "tld": {
+      "short": ".org",
+      "title": "Ask the .org servers",
+      "body": "They know which server is in charge of example.org and point the resolver to it.",
+      "changed": "Referred to the name server"
+    },
+    "auth": {
+      "short": "Answer",
+      "title": "The owner's server answers",
+      "body": "The name server for example.org knows the real address: 93.1.2.3.",
+      "changed": "Answer: 93.1.2.3"
+    },
+    "answer": {
+      "short": "Reply",
+      "title": "The resolver answers you",
+      "body": "The resolver passes the address on and keeps a copy for a while, so the next person asking does not repeat all this. About {{time}} ms in total.",
+      "changed": "Time: {{time}} ms"
+    },
+    "hit": {
+      "short": "Hit",
+      "title": "The resolver already knows",
+      "body": "Someone asked recently, so the answer is in its cache. No other server needs to be asked.",
+      "changed": "Cache hit"
+    },
+    "answerCached": {
+      "short": "Reply",
+      "title": "The answer comes straight back",
+      "body": "One short exchange gives you the address: about {{time}} ms in total.",
+      "changed": "Time: {{time}} ms"
+    },
+    "connect": {
+      "short": "Connect",
+      "title": "Now you can connect",
+      "body": "With a number in hand, your browser can finally contact the server. DNS only ever turns names into numbers.",
+      "changed": "Next: open a connection"
+    }
+  }
+}

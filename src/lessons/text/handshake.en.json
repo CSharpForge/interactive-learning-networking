@@ -1,0 +1,54 @@
+{
+  "title": "The TCP handshake",
+  "body": "Before any data flows, two computers agree to talk. See the three messages, and what happens when the first one is lost.",
+  "notice": "Turn on packet loss: the handshake still works, but a long wait is added before the retry.",
+  "controls": {
+    "synLost": {
+      "label": "The first SYN is lost"
+    }
+  },
+  "steps": {
+    "idle": {
+      "short": "Idle",
+      "title": "Two computers, no connection",
+      "body": "TCP gives reliable delivery, but both sides must first agree on starting numbers. The server is listening and your computer is closed.",
+      "changed": "Connection: none"
+    },
+    "syn": {
+      "short": "SYN",
+      "title": "SYN: let's talk",
+      "body": "Your computer sends SYN with a random starting number. It means: I would like to open a connection.",
+      "changed": "SYN sent"
+    },
+    "synLost": {
+      "short": "Lost",
+      "title": "The SYN is lost",
+      "body": "The packet vanished on the way: a busy router dropped it. The server never saw it, and your computer is left waiting.",
+      "changed": "No answer yet"
+    },
+    "retry": {
+      "short": "Retry",
+      "title": "After {{timeout}} ms, try again",
+      "body": "TCP starts a timer when it sends SYN. When it runs out, TCP sends the same SYN again, and this time it arrives.",
+      "changed": "Waited {{timeout}} ms"
+    },
+    "synack": {
+      "short": "SYN-ACK",
+      "title": "SYN-ACK: yes, and here is mine",
+      "body": "The server confirms your number and sends its own starting number. One round trip has gone by.",
+      "changed": "Round trip: {{rtt}} ms"
+    },
+    "ack": {
+      "short": "ACK",
+      "title": "ACK: connection open",
+      "body": "Your computer confirms the server's number. Both sides now agree, and data can start to flow.",
+      "changed": "Connection: open"
+    },
+    "ready": {
+      "short": "Cost",
+      "title": "The cost of a connection",
+      "body": "Opening a connection costs one round trip before the first byte of data: {{total}} ms here. That is why websites reuse connections.",
+      "changed": "Handshake: {{total}} ms"
+    }
+  }
+}

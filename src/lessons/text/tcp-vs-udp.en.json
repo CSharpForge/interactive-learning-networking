@@ -1,0 +1,70 @@
+{
+  "title": "TCP or UDP?",
+  "body": "TCP never loses data but sometimes waits. UDP never waits but sometimes loses data. Send four packets, lose one, and compare.",
+  "notice": "Switch protocols and watch the Delay and Lost tiles trade places.",
+  "controls": {
+    "protocol": {
+      "label": "Protocol",
+      "options": {
+        "tcp": "TCP (reliable)",
+        "udp": "UDP (fast)"
+      }
+    }
+  },
+  "steps": {
+    "send": {
+      "short": "Send",
+      "title": "Two packets get through",
+      "body": "The sender numbers its packets D1, D2, D3 and so on, and sends them. The first two arrive.",
+      "changed": "Delivered: 2"
+    },
+    "loss": {
+      "short": "Loss",
+      "title": "Packet D3 is lost",
+      "body": "Somewhere on the path a router drops D3. Neither side knows yet.",
+      "changed": "Lost: 1"
+    },
+    "next": {
+      "short": "Next",
+      "title": "D4 arrives anyway",
+      "body": "Packets travel independently, so D4 goes through, leaving a gap at number 3.",
+      "changed": "Delivered: 3"
+    },
+    "dup": {
+      "short": "Gap",
+      "title": "The receiver notices the gap",
+      "body": "With TCP, the server keeps answering ACK 3: I am still waiting for packet 3.",
+      "changed": "ACK 3 sent"
+    },
+    "resend": {
+      "short": "Resend",
+      "title": "The sender resends D3",
+      "body": "Hearing the same ACK again, TCP resends D3 at once. It cost about {{delay}} ms.",
+      "changed": "Delay: +{{delay}} ms"
+    },
+    "done": {
+      "short": "Done",
+      "title": "Everything arrived, in order",
+      "body": "ACK 5 says: got everything up to 4. TCP delivered all four packets, a little late.",
+      "changed": "Delivered: 4 of 4"
+    },
+    "tcpWhy": {
+      "short": "Use",
+      "title": "Use TCP when every byte matters",
+      "body": "Web pages, files, email and banking all need complete data. A little delay is better than a corrupted file.",
+      "changed": "Reliable, slightly slower"
+    },
+    "udpMoveOn": {
+      "short": "Moves on",
+      "title": "UDP just moves on",
+      "body": "UDP never acknowledges anything, so the sender never learns that D3 was lost. The call carries on without it: a tiny glitch, no waiting.",
+      "changed": "Lost: 1, delay: 0 ms"
+    },
+    "udpWhy": {
+      "short": "Use",
+      "title": "Use UDP when speed beats completeness",
+      "body": "Live video, voice calls and games prefer a glitch over a freeze: an old packet is useless by the time it is resent.",
+      "changed": "Fast, may drop data"
+    }
+  }
+}

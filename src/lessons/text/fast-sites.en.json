@@ -1,0 +1,75 @@
+{
+  "title": "Why sites feel fast",
+  "body": "Loading a page costs round trips. Turn on tricks that remove them and watch the total fall.",
+  "notice": "The biggest wins remove whole round trips (reuse the connection) or make each one shorter (a CDN nearby).",
+  "controls": {
+    "dnsCache": {
+      "label": "DNS answer cached"
+    },
+    "keepAlive": {
+      "label": "Reuse an open connection"
+    },
+    "https": {
+      "label": "Use HTTPS"
+    },
+    "cdn": {
+      "label": "Use a nearby CDN"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "You open a page",
+      "body": "Each round trip to the server is {{rtt}} ms here. Count how many the page needs before the first byte.",
+      "changed": "Round trip: {{rtt}} ms"
+    },
+    "dns": {
+      "short": "DNS",
+      "title": "Look up the address",
+      "body": "DNS takes {{dns}} ms to turn the name into a number.",
+      "changed": "DNS: {{dns}} ms"
+    },
+    "dnsCached": {
+      "short": "DNS",
+      "title": "DNS is already cached",
+      "body": "Your device remembers the address, so the lookup costs nothing.",
+      "changed": "DNS: 0 ms"
+    },
+    "connect": {
+      "short": "Connect",
+      "title": "Open a TCP connection",
+      "body": "The handshake costs one round trip: {{connect}} ms.",
+      "changed": "Connect: {{connect}} ms"
+    },
+    "connectReused": {
+      "short": "Reuse",
+      "title": "The connection is already open",
+      "body": "Keep-alive means an earlier request left the connection open, so no handshake is needed.",
+      "changed": "Connect: 0 ms"
+    },
+    "tls": {
+      "short": "TLS",
+      "title": "Set up encryption",
+      "body": "TLS needs one more round trip ({{tls}} ms) before any request can be sent securely.",
+      "changed": "TLS: {{tls}} ms"
+    },
+    "tlsReused": {
+      "short": "TLS",
+      "title": "Encryption is already set up",
+      "body": "The open connection is already encrypted, so TLS adds no time.",
+      "changed": "TLS: 0 ms"
+    },
+    "request": {
+      "short": "Request",
+      "title": "Send the request, get the page",
+      "body": "One round trip plus 20 ms of server work: {{request}} ms.",
+      "changed": "Request: {{request}} ms"
+    },
+    "page": {
+      "short": "Done",
+      "title": "The page arrives",
+      "body": "Total time to the first byte: {{total}} ms. Every toggle you turned on removed part of that.",
+      "changed": "Total: {{total}} ms"
+    }
+  }
+}

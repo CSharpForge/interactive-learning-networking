@@ -1,0 +1,60 @@
+{
+  "title": "Getting an address (DHCP)",
+  "body": "A new device has no address. It shouts for one, and the router hands out a lease. Try renewing an old lease and compare.",
+  "notice": "A renewal needs only two messages instead of four, because the device already knows which server to ask.",
+  "controls": {
+    "renew": {
+      "label": "Device already has a lease"
+    }
+  },
+  "steps": {
+    "join": {
+      "short": "Join",
+      "title": "Your device joins the network",
+      "body": "It is on Wi-Fi but cannot talk to anyone yet: every device needs an IP address, and this one has none (or only an old one).",
+      "changed": "Connected, no address"
+    },
+    "discover": {
+      "short": "Discover",
+      "title": "DISCOVER: is anyone there?",
+      "body": "With no address, the device broadcasts to the whole network, asking for a DHCP server.",
+      "changed": "Messages: 1"
+    },
+    "offer": {
+      "short": "Offer",
+      "title": "OFFER: the router proposes an address",
+      "body": "The router has a pool of free addresses. It offers one, with the network settings to go with it.",
+      "changed": "Offer received"
+    },
+    "request": {
+      "short": "Request",
+      "title": "REQUEST: yes, I'll take that one",
+      "body": "The device confirms which offer it accepts, so other servers can withdraw theirs.",
+      "changed": "Address requested"
+    },
+    "ack": {
+      "short": "Ack",
+      "title": "ACK: it's yours for 24 hours",
+      "body": "The router records the lease and confirms it. The device can now use its new address.",
+      "changed": "Lease: 24 h"
+    },
+    "requestRenew": {
+      "short": "Renew",
+      "title": "REQUEST: renew my address",
+      "body": "The device still has its old lease and simply asks the router to extend it.",
+      "changed": "Renewal requested"
+    },
+    "ackRenew": {
+      "short": "Ack",
+      "title": "ACK: extended",
+      "body": "The router agrees and restarts the 24-hour clock. Two messages were enough.",
+      "changed": "Lease: 24 h"
+    },
+    "use": {
+      "short": "Ready",
+      "title": "Ready to talk",
+      "body": "The device uses its address for everything it sends. Half-way through the lease it will quietly renew.",
+      "changed": "Online with an address"
+    }
+  }
+}

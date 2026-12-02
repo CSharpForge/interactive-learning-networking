@@ -1,0 +1,42 @@
+{
+  "title": "Many devices, one address",
+  "body": "Your whole home shares one public address. The router keeps a table so each reply finds the right device.",
+  "notice": "More devices means more entries in the router's table, but still only one public address.",
+  "controls": {
+    "devices": {
+      "label": "Devices at home"
+    }
+  },
+  "steps": {
+    "private": {
+      "short": "Private",
+      "title": "Every device has a private address",
+      "body": "Inside your home each device gets an address like 192.168.0.x. These only work inside the house.",
+      "changed": "{{n}} private addresses"
+    },
+    "send": {
+      "short": "Send",
+      "title": "They all talk to the internet",
+      "body": "Each device sends its own requests to different servers. The router sits in the middle of every conversation.",
+      "changed": "Router serving {{n}} devices"
+    },
+    "rewrite": {
+      "short": "Rewrite",
+      "title": "The router rewrites the sender",
+      "body": "On the way out, the router replaces the private address with its single public one plus a unique port number, and remembers the pairing.",
+      "changed": "Table entries: {{n}}"
+    },
+    "reply": {
+      "short": "Reply",
+      "title": "Replies find their owner",
+      "body": "A reply arrives for the public address and port. The router looks it up in its table and hands it to the right device, the phone here.",
+      "changed": "Reply delivered"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Why this matters",
+      "body": "IPv4 has too few addresses for every device on Earth. Sharing one with NAT stretched them for decades, and the table also hides your devices from outsiders.",
+      "changed": "1 public address, {{n}} devices"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Ports: the right app",
+  "body": "An IP address finds the computer. A port number finds the program on it. Pick a port and see who receives the packet.",
+  "notice": "Port 8080 has no listener, so the computer refuses the packet. Ports let one machine serve many apps at once.",
+  "controls": {
+    "port": {
+      "label": "Destination port",
+      "options": {
+        "443": "443 (secure web)",
+        "25": "25 (mail)",
+        "22": "22 (SSH)",
+        "5432": "5432 (database)",
+        "8080": "8080 (nothing here)"
+      }
+    }
+  },
+  "steps": {
+    "host": {
+      "short": "Host",
+      "title": "One computer, many apps",
+      "body": "Your server has a single IP address, but several programs are waiting for packets. Each listens on its own port.",
+      "changed": "4 apps listening"
+    },
+    "arrive": {
+      "short": "Arrive",
+      "title": "A packet arrives for port {{port}}",
+      "body": "The address matched, so the packet reached this computer. Now the operating system reads the destination port in the TCP header.",
+      "changed": "Destination port: {{port}}"
+    },
+    "deliver": {
+      "short": "Deliver",
+      "title": "{{app}} receives it",
+      "body": "The program listening on port {{port}} gets the data. Nobody else sees it.",
+      "changed": "Delivered to {{app}}"
+    },
+    "others": {
+      "short": "Others",
+      "title": "The other apps never notice",
+      "body": "The rest keep waiting. A port number works like an apartment number in a building with one street address.",
+      "changed": "1 delivery"
+    },
+    "refused": {
+      "short": "Refused",
+      "title": "Nobody is listening",
+      "body": "No program has claimed port {{port}}, so the computer refuses the packet and sends back a reset. Port scanners use this to find open ports.",
+      "changed": "Packet refused"
+    },
+    "othersClosed": {
+      "short": "Closed",
+      "title": "A closed port is not a crash",
+      "body": "The refusal is quick and polite. A firewall would instead drop the packet silently, which is why some servers just seem to hang.",
+      "changed": "0 deliveries"
+    }
+  }
+}

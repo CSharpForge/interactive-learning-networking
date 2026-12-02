@@ -1,0 +1,48 @@
+{
+  "title": "What is inside a packet",
+  "body": "Data never travels naked. Each layer wraps it in a header, like envelopes inside envelopes. Choose the payload size and see the cost.",
+  "notice": "The headers always cost 58 bytes, so small payloads waste a bigger share on them.",
+  "controls": {
+    "payload": {
+      "label": "Payload size"
+    }
+  },
+  "steps": {
+    "data": {
+      "short": "Data",
+      "title": "Start with your data",
+      "body": "A web request or a piece of a file is the payload. Everything else is packaging.",
+      "changed": "Payload: {{payload}} B"
+    },
+    "tcp": {
+      "short": "TCP",
+      "title": "TCP adds a header",
+      "body": "The TCP header (20 B) holds port numbers and a sequence number, so the receiver can put pieces back in order.",
+      "changed": "+20 B"
+    },
+    "ip": {
+      "short": "IP",
+      "title": "IP adds a header",
+      "body": "The IP header (20 B) holds the source and destination addresses. Routers read this one to decide where to send the packet.",
+      "changed": "+20 B"
+    },
+    "eth": {
+      "short": "Frame",
+      "title": "Ethernet wraps it all",
+      "body": "The link layer adds 18 B: addresses of the next device on this one cable or Wi-Fi hop, plus a checksum.",
+      "changed": "+18 B"
+    },
+    "send": {
+      "short": "Sent",
+      "title": "The frame goes out",
+      "body": "The finished frame is {{total}} B: {{payload}} B of data and {{headers}} B of headers. Each router rewraps the outer layers but never opens your data.",
+      "changed": "Frame: {{total}} B"
+    },
+    "overhead": {
+      "short": "Overhead",
+      "title": "Headers are overhead",
+      "body": "The {{headers}} B of headers are {{overhead}}% of this frame. Bigger payloads waste less, which is why big downloads use the largest packets the network allows.",
+      "changed": "Overhead: {{overhead}}%"
+    }
+  }
+}

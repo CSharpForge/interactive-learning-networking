@@ -1,0 +1,84 @@
+{
+  "title": "HTTP: request and response",
+  "body": "A request asks, a status code answers. Pick a status code and see what the browser does with it.",
+  "notice": "The first digit tells the story: 2 worked, 3 look elsewhere, 4 your mistake, 5 the server's mistake.",
+  "controls": {
+    "status": {
+      "label": "Response from the server",
+      "options": {
+        "200": "200 OK",
+        "301": "301 Moved",
+        "404": "404 Not found",
+        "500": "500 Server error"
+      }
+    }
+  },
+  "steps": {
+    "request": {
+      "short": "Request",
+      "title": "The browser asks for a page",
+      "body": "A request names the page and the method: GET /page means please send me this page.",
+      "changed": "Requests: 1"
+    },
+    "respond200": {
+      "short": "200",
+      "title": "200 OK: here it is",
+      "body": "200 means success. The response carries the page's content after the status line.",
+      "changed": "Status: 200"
+    },
+    "respond301": {
+      "short": "301",
+      "title": "301: it moved",
+      "body": "The page has a new address. The server sends back the new location instead of the page.",
+      "changed": "Status: 301"
+    },
+    "follow": {
+      "short": "Follow",
+      "title": "The browser follows the redirect",
+      "body": "Without asking you, the browser repeats the request at the new address.",
+      "changed": "Requests: 2"
+    },
+    "final": {
+      "short": "200",
+      "title": "200 OK at the new address",
+      "body": "The second request succeeds. A redirect costs one extra round trip, about 45 ms.",
+      "changed": "Status: 200"
+    },
+    "respond404": {
+      "short": "404",
+      "title": "404: no such page",
+      "body": "The server is fine, but nothing exists at that address: a typo or a deleted page.",
+      "changed": "Status: 404"
+    },
+    "respond500": {
+      "short": "500",
+      "title": "500: the server failed",
+      "body": "The request was fine, but something broke inside the server while handling it.",
+      "changed": "Status: 500"
+    },
+    "meaning200": {
+      "short": "2xx",
+      "title": "2xx: success",
+      "body": "Codes starting with 2 mean the request worked. 200 is the usual one.",
+      "changed": "Class: success"
+    },
+    "meaning301": {
+      "short": "3xx",
+      "title": "3xx: look elsewhere",
+      "body": "Codes starting with 3 tell the browser to go somewhere else, and browsers usually do it automatically.",
+      "changed": "Class: redirect"
+    },
+    "meaning404": {
+      "short": "4xx",
+      "title": "4xx: the request is the problem",
+      "body": "Codes starting with 4 blame the client: a wrong address, a missing login, no permission.",
+      "changed": "Class: client error"
+    },
+    "meaning500": {
+      "short": "5xx",
+      "title": "5xx: the server is the problem",
+      "body": "Codes starting with 5 blame the server. Trying again later may help, and the site's owners need to fix it.",
+      "changed": "Class: server error"
+    }
+  }
+}

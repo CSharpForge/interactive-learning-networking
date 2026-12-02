@@ -1,0 +1,48 @@
+{
+  "title": "Hops and TTL",
+  "body": "Every packet carries a countdown. Choose its starting value and see how far it gets before a router drops it.",
+  "notice": "A packet needs a TTL of 5 or more to reach this server. This is how traceroute maps the path.",
+  "controls": {
+    "ttl": {
+      "label": "Starting TTL"
+    }
+  },
+  "steps": {
+    "send": {
+      "short": "Send",
+      "title": "Send a packet",
+      "body": "Your laptop stamps the packet with a time to live (TTL) of {{ttl}}. It is a hop counter, not a clock.",
+      "changed": "TTL: {{ttl}}"
+    },
+    "hop": {
+      "short": "Hop",
+      "title": "Hop {{n}}: {{node}}",
+      "body": "Each router lowers the TTL by one before passing the packet on. Now it is {{left}}.",
+      "changed": "TTL left: {{left}}"
+    },
+    "expired": {
+      "short": "Dropped",
+      "title": "TTL runs out at {{node}}",
+      "body": "The TTL hit 0 after {{hops}} hops, so {{node}} drops the packet instead of forwarding it. This stops lost packets from circling forever.",
+      "changed": "Packet dropped"
+    },
+    "icmp": {
+      "short": "ICMP",
+      "title": "A warning comes back",
+      "body": "{{node}} sends you a small ICMP message: time exceeded. Traceroute uses this on purpose to learn who is on the path.",
+      "changed": "ICMP: time exceeded"
+    },
+    "arrive": {
+      "short": "Arrived",
+      "title": "The packet arrives",
+      "body": "TTL {{ttl}} was enough: the packet reached the server with {{left}} to spare.",
+      "changed": "Delivered"
+    },
+    "reply": {
+      "short": "Reply",
+      "title": "The reply returns",
+      "body": "The server answers with its own packet. It has a fresh TTL, so the way back works too.",
+      "changed": "Reply received"
+    }
+  }
+}

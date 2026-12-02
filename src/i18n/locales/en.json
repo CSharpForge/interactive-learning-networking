@@ -1,0 +1,200 @@
+{
+  "app": {
+    "title": "Networking",
+    "badge": "Interactive"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "close": "Close",
+    "done": "Completed",
+    "chapterLabel": "{{n}}. {{title}}",
+    "chapterNumber": "Chapter {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "overview": "Course overview",
+    "search": "Search lessons",
+    "noResults": "No lesson matches your search."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "Interactive course",
+    "title": "How networks really work",
+    "sub": "Twelve short, visual lessons. Follow packets across an isometric map, change a setting, and watch what happens.",
+    "start": "Start with lesson 1",
+    "continue": "Continue: {{title}}",
+    "progress": "{{done}} of {{total}} lessons completed",
+    "chapterProgress": "{{done}} of {{total}} done"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "lesson": {
+    "minutes": "{{n}} min",
+    "level": "Beginner",
+    "steps": "{{n}} steps",
+    "notice": "Notice",
+    "notFound": "That lesson doesn't exist.",
+    "goHome": "Back to the course overview"
+  },
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Start over",
+    "back": "Back",
+    "next": "Next: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "finished": "That's all for now",
+    "on": "On",
+    "off": "Off"
+  },
+  "stepper": {
+    "heading": "In this lesson",
+    "position": "Step {{n}} of {{total}}",
+    "whatChanged": "What changed",
+    "stepLabel": "Step {{n}}: {{title}}"
+  },
+  "scene": {
+    "route": "Isometric map of a network path: each block is a device and a marker shows where the packet is.",
+    "fleet": "Isometric map of one device connected to several others, with lanes showing where packets go.",
+    "sequence": "Diagram of two computers with arrows showing the messages they send each other, in order.",
+    "stack": "Stack of slabs showing the protocol layers wrapped around the data."
+  },
+  "metrics": {
+    "hops": "Hops",
+    "oneWay": "One way",
+    "rtt": "Round trip",
+    "ttl": "TTL now",
+    "delivered": "Delivered",
+    "payload": "Your data",
+    "headers": "Headers",
+    "total": "Total",
+    "overhead": "Overhead",
+    "messages": "Messages",
+    "time": "Time",
+    "lease": "Lease",
+    "queries": "Servers asked",
+    "devices": "Devices",
+    "publicIps": "Public IPs",
+    "ports": "Ports used",
+    "open": "Connections",
+    "port": "Port",
+    "apps": "Apps",
+    "lost": "Lost",
+    "delay": "Extra delay",
+    "trips": "Round trips",
+    "encrypted": "Encrypted",
+    "status": "Status",
+    "requests": "Requests",
+    "dns": "DNS",
+    "connect": "Connect",
+    "request": "Request"
+  },
+  "units": {
+    "none": "—",
+    "count": "{{n}}",
+    "s": "{{n}} s",
+    "ms": "{{n}} ms",
+    "min": "{{n}} min",
+    "h": "{{n}} h",
+    "pct": "{{n}}%",
+    "x": "{{n}}×",
+    "B": "{{n}} B"
+  },
+  "legend": {
+    "running": "working",
+    "ok": "ok",
+    "fail": "failed",
+    "skipped": "not yet"
+  },
+  "tags": {
+    "trigger": "Start",
+    "build": "Step",
+    "test": "Check",
+    "deploy": "Delivery",
+    "problem": "Problem",
+    "idea": "Idea",
+    "result": "Result"
+  },
+  "nodes": {
+    "you": "Your laptop",
+    "router": "Home router",
+    "isp": "Provider",
+    "core": "Backbone",
+    "core1": "Core router 1",
+    "core2": "Core router 2",
+    "server": "Web server",
+    "resolver": "DNS resolver",
+    "root": "Root server",
+    "tld": ".org servers",
+    "auth": "Name server",
+    "cdn": "CDN nearby",
+    "origin": "Origin far away",
+    "natrouter": "Home router",
+    "phone": "Phone",
+    "laptop": "Laptop",
+    "tv": "TV",
+    "cam": "Camera",
+    "host": "Your server",
+    "web": "Web",
+    "mail": "Mail",
+    "ssh": "SSH",
+    "db": "Database",
+    "data": "Your data",
+    "tcp": "TCP header",
+    "ip": "IP header",
+    "eth": "Ethernet frame"
+  },
+  "chips": {
+    "ttl": "TTL {{n}}",
+    "bytes": "{{n}} B",
+    "noIp": "no IP",
+    "oldIp": "old IP",
+    "newIp": "has IP",
+    "pool": "address pool",
+    "leased": "24 h lease",
+    "cacheHit": "cache hit",
+    "cacheMiss": "cache miss",
+    "refers": "→ {{to}}",
+    "answers": "has answer",
+    "saved": "saved",
+    "publicIp": "1 public IP",
+    "private": ".{{n}}",
+    "mapped": ".{{n}} → :{{p}}",
+    "closed": "closed",
+    "listening": "listening",
+    "synSent": "SYN sent",
+    "synReceived": "SYN seen",
+    "established": "open",
+    "port": ":{{p}}",
+    "toPort": "to port {{p}}",
+    "noListener": "no listener",
+    "udp": "UDP",
+    "tcp": "TCP",
+    "got": "got {{n}}",
+    "plain": "plain text",
+    "checking": "checking…",
+    "expired": "expired",
+    "trusted": "trusted",
+    "encrypted": "encrypted"
+  },
+  "chapters": {
+    "getting": {
+      "title": "Getting connected",
+      "blurb": "Follow a request across the internet, see why packets have a countdown, and look inside one."
+    },
+    "names": {
+      "title": "Names and addresses",
+      "blurb": "How devices get addresses, how names turn into numbers, and how a whole home shares one address."
+    },
+    "delivery": {
+      "title": "Reliable delivery",
+      "blurb": "The TCP handshake, ports that find the right program, and the trade-off between TCP and UDP."
+    },
+    "web": {
+      "title": "The secure, fast web",
+      "blurb": "How HTTPS keeps secrets, what status codes mean, and why some sites load faster than others."
+    }
+  }
+}
