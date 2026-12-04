@@ -1,0 +1,68 @@
+{
+  "title": "Bandwidth or latency?",
+  "body": "A fast plan helps big downloads, but small pages wait on the round trip. Choose a file and see which one limits you.",
+  "notice": "For a small page the round trip is most of the time, so 10× more bandwidth barely helps. For a movie it is the other way round.",
+  "controls": {
+    "file": {
+      "label": "What you download",
+      "options": {
+        "page": "Web page (50 KB)",
+        "photo": "Photo (3 MB)",
+        "movie": "Movie (1 GB)"
+      }
+    },
+    "faster": {
+      "label": "10× more bandwidth"
+    }
+  },
+  "steps": {
+    "link": {
+      "short": "Link",
+      "title": "Your connection",
+      "body": "Your plan gives {{mbps}} megabits per second, and the server is {{rtt}} ms away on a round trip. Bandwidth is how much fits through each second. Latency is how long one trip takes.",
+      "changed": "{{mbps}} Mbit/s, {{rtt}} ms"
+    },
+    "latency": {
+      "short": "Latency",
+      "title": "Latency: the first wait",
+      "body": "Before any data arrives you wait one round trip, {{rtt}} ms. No plan can shorten this: distance and equipment set it.",
+      "changed": "Latency: {{rtt}} ms"
+    },
+    "transfer": {
+      "short": "Bandwidth",
+      "title": "Bandwidth: moving the data",
+      "body": "Sending {{file}} at {{mbps}} Mbit/s takes about {{xfer}} {{unit}}: its size in bits divided by the speed.",
+      "changed": "Transfer: {{xfer}} {{unit}}"
+    },
+    "total": {
+      "short": "Total",
+      "title": "Add them up",
+      "body": "The total is about {{total}} {{unit}}. The round trip is {{share}}% of that.",
+      "changed": "Total: {{total}} {{unit}}"
+    },
+    "upgrade": {
+      "short": "Compare",
+      "title": "Would the other speed help?",
+      "body": "At the other speed the total would be about {{otherTotal}} {{unit}}, a difference of {{saved}} {{unit}}. Compare that with the {{rtt}} ms round trip, which never changes.",
+      "changed": "Difference: {{saved}} {{unit}}"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Latency has a physical floor",
+      "body": "Light in fibre covers about 1,000 km in 5 ms. More bandwidth cannot change that, but a nearby copy of the content (a CDN) or reusing an open connection can."
+    },
+    "b": {
+      "title": "Short transfers never reach full speed",
+      "body": "This model ignores TCP's slow start: a new connection begins cautiously and speeds up as acknowledgements arrive (RFC 5681). So short downloads often use only a fraction of the bandwidth you pay for."
+    }
+  },
+  "quiz": {
+    "q": "You upgrade from 50 to 500 Mbit/s. Which download gains the least?",
+    "a": "A 1 GB movie",
+    "b": "A 50 KB web page",
+    "c": "A 3 MB photo",
+    "answer": "b",
+    "why": "The page spends almost all its time waiting on the round trip, which a bigger plan does not shorten. The movie is limited by bandwidth, so it speeds up about tenfold."
+  }
+}

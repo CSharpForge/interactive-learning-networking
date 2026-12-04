@@ -35,8 +35,26 @@
     "why": {
       "short": "Why",
       "title": "Why this matters",
-      "body": "IPv4 has too few addresses for every device on Earth. Sharing one with NAT stretched them for decades, and the table also hides your devices from outsiders.",
+      "body": "IPv4 has too few addresses for every device on Earth. Sharing one with NAT stretched them for decades. As a side effect, the router also drops unsolicited incoming packets, but NAT is not a firewall.",
       "changed": "1 public address, {{n}} devices"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Private ranges",
+      "body": "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use. Routers on the public internet do not forward them, which is why every home can reuse the same ones."
+    },
+    "b": {
+      "title": "NAT is not a firewall",
+      "body": "A router drops unsolicited inbound packets because it has no table entry for them. That is a side effect, not a security feature, so you still want a real firewall. It also means hosting a game server needs port forwarding."
+    }
+  },
+  "quiz": {
+    "q": "Why does a reply find the right device behind NAT?",
+    "a": "The internet knows every private address",
+    "b": "The router remembers each conversation in a table and maps the reply back",
+    "c": "Replies are broadcast to every device",
+    "answer": "b",
+    "why": "The router records which private address and port used which public port. A reply to that public port is translated back to the right device."
   }
 }

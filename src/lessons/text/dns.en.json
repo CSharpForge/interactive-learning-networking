@@ -35,8 +35,8 @@
     "auth": {
       "short": "Answer",
       "title": "The owner's server answers",
-      "body": "The name server for example.org knows the real address: 93.1.2.3.",
-      "changed": "Answer: 93.1.2.3"
+      "body": "The name server for example.org knows the real address: 203.0.113.7.",
+      "changed": "Answer: 203.0.113.7"
     },
     "answer": {
       "short": "Reply",
@@ -59,8 +59,30 @@
     "connect": {
       "short": "Connect",
       "title": "Now you can connect",
-      "body": "With a number in hand, your browser can finally contact the server. DNS only ever turns names into numbers.",
+      "body": "With a number in hand, your browser can finally contact the server. Turning names into numbers is DNS's best-known job.",
       "changed": "Next: open a connection"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Every answer has a time to live",
+      "body": "Each DNS record carries a TTL in seconds telling resolvers how long they may cache it. A low TTL lets you move a site quickly; a high one saves lookups."
+    },
+    "b": {
+      "title": "More than addresses",
+      "body": "DNS also stores mail servers (MX), aliases (CNAME), text (TXT) and more, and one name can have several addresses. Turning names into addresses is its most visible job, not its only one."
+    },
+    "c": {
+      "title": "A made-up address on purpose",
+      "body": "The lesson uses 203.0.113.7, an address that RFC 5737 reserves for documentation, so it never points at a real machine."
+    }
+  },
+  "quiz": {
+    "q": "What does the TTL on a DNS record control?",
+    "a": "How many routers a packet may cross",
+    "b": "How long resolvers may cache the answer",
+    "c": "How fast the name server replies",
+    "answer": "b",
+    "why": "TTL is a caching lifetime in seconds. After it expires the resolver must ask again. (Do not confuse it with the IP packet TTL, which counts hops.)"
   }
 }

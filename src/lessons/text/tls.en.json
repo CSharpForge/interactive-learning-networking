@@ -47,19 +47,19 @@
     "stop": {
       "short": "Lesson",
       "title": "Never click through warnings",
-      "body": "An expired certificate is usually a lazy admin, but the same warning appears when someone is impersonating the site, and the browser cannot tell which.",
+      "body": "An expired certificate is usually a missed renewal, but the same warning appears when someone is impersonating the site, and the browser cannot tell which.",
       "changed": "Not secure"
     },
     "key": {
       "short": "KEY",
-      "title": "KEY: share a secret",
-      "body": "The browser makes a secret key, locks it so only the server can open it, and sends it. Eavesdroppers see only the locked box.",
-      "changed": "Key sent"
+      "title": "KEY: agree on a secret",
+      "body": "The browser and the server swap temporary public values, and each side combines the other's value with its own private one. Both end up with the same secret, which is never sent. Eavesdroppers see only the public values.",
+      "changed": "Secret agreed"
     },
     "done": {
       "short": "DONE",
       "title": "DONE: both sides can encrypt",
-      "body": "Both computers now share a secret that was never sent in the open. After {{rtt}} ms of setup, everything that follows is encrypted.",
+      "body": "Both computers now share a secret that was never sent. After {{rtt}} ms of setup, everything that follows is encrypted.",
       "changed": "Encrypted: 100%"
     },
     "data": {
@@ -68,5 +68,23 @@
       "body": "The request and the page now travel as scrambled bytes. Anyone watching sees only noise.",
       "changed": "Secure connection"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Modern TLS needs one round trip",
+      "body": "TLS 1.3 finishes its handshake in one round trip and uses ephemeral (EC)DHE key exchange. Because the keys are temporary, someone who steals the server's key later cannot decrypt traffic they recorded earlier. This is called forward secrecy (RFC 8446)."
+    },
+    "b": {
+      "title": "A chain of trust",
+      "body": "A server sends its certificate and any intermediate certificates. The browser checks each signature up the chain to a root it already trusts, plus the name and the validity dates (RFC 5280)."
+    }
+  },
+  "quiz": {
+    "q": "A site's certificate has expired. What does the browser do?",
+    "a": "Loads the page silently",
+    "b": "Warns you and does not continue until you choose to",
+    "c": "Encrypts the page twice",
+    "answer": "b",
+    "why": "It cannot be sure it reached the real server, so it stops and shows a warning page. Clicking through gives up the protection TLS offers."
   }
 }

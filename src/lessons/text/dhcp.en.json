@@ -56,5 +56,23 @@
       "body": "The device uses its address for everything it sends. Half-way through the lease it will quietly renew.",
       "changed": "Online with an address"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Renewal starts early",
+      "body": "A client does not wait for the lease to run out. RFC 2131 sets the renewal time (T1) to half the lease by default, and a second, rebinding time (T2) at 87.5%, when it will ask any server."
+    },
+    "b": {
+      "title": "More than an address",
+      "body": "The offer also carries the subnet mask, the default gateway (your router), the DNS servers to use and the lease time. That is why a device that gets an address can immediately reach the internet."
+    }
+  },
+  "quiz": {
+    "q": "A device has a 24-hour DHCP lease. When does it normally start renewing it?",
+    "a": "After about 12 hours, halfway through",
+    "b": "Only after the lease has expired",
+    "c": "Never; leases cannot be renewed",
+    "answer": "a",
+    "why": "By default the renewal timer (T1) is half the lease. Renewing early means the device keeps its address and never goes offline."
   }
 }

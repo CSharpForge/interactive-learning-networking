@@ -66,9 +66,9 @@ function dnsStory(p: Params): Step[] {
   push('ask', 'you', 'A?', 'trigger')
   st.you = 'ok'; st.resolver = 'running'; ms = 10
   if (cached) {
-    push('hit', 'resolver', '93.1.2.3', 'result', { resolver: chip('chips.cacheHit') })
+    push('hit', 'resolver', '203.0.113.7', 'result', { resolver: chip('chips.cacheHit') })
     st.resolver = 'ok'; st.you = 'ok'
-    push('answerCached', 'you', '93.1.2.3', 'deploy')
+    push('answerCached', 'you', '203.0.113.7', 'deploy')
     push('connect', 'you', 'GET /', 'idea')
     return steps
   }
@@ -78,9 +78,9 @@ function dnsStory(p: Params): Step[] {
   st.root = 'ok'; st.tld = 'running'; queries = 2; ms += 25
   push('tld', 'tld', 'NS?', 'build', { tld: chip('chips.refers', { to: 'ns1' }) })
   st.tld = 'ok'; st.auth = 'running'; queries = 3; ms += 30
-  push('auth', 'auth', '93.1.2.3', 'deploy', { auth: chip('chips.answers') })
+  push('auth', 'auth', '203.0.113.7', 'deploy', { auth: chip('chips.answers') })
   st.auth = 'ok'; st.resolver = 'ok'
-  push('answer', 'resolver', '93.1.2.3', 'result', { resolver: chip('chips.saved') })
+  push('answer', 'resolver', '203.0.113.7', 'result', { resolver: chip('chips.saved') })
   st.you = 'ok'
   push('connect', 'you', 'GET /', 'idea')
   return steps

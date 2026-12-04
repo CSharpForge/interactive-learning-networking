@@ -54,5 +54,23 @@
       "body": "The whole trip took {{rtt}} ms. One page needs many requests like this, so every millisecond counts.",
       "changed": "Round trip: {{rtt}} ms"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Distance sets a floor",
+      "body": "Light in optical fibre travels at roughly two thirds of its speed in a vacuum, about 200,000 km per second. Every 1,000 km therefore adds about 5 ms each way, before any equipment adds its own delay."
+    },
+    "b": {
+      "title": "The path can change",
+      "body": "Networks exchange routes using BGP (RFC 4271), and routers pick the next hop from their tables. Two packets of the same page can take different paths."
+    }
+  },
+  "quiz": {
+    "q": "A server is 10,000 km away. Roughly how long does a signal take one way in fibre, ignoring equipment delay?",
+    "a": "About 5 ms",
+    "b": "About 50 ms",
+    "c": "About 500 ms",
+    "answer": "b",
+    "why": "10,000 km at about 200,000 km/s is about 50 ms each way, so a round trip cannot be faster than about 100 ms however fast your Wi-Fi is."
   }
 }

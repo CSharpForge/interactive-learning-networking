@@ -20,7 +20,7 @@
   "home": {
     "eyebrow": "Interactive course",
     "title": "How networks really work",
-    "sub": "Twelve short, visual lessons. Follow packets across an isometric map, change a setting, and watch what happens.",
+    "sub": "Sixteen short, visual lessons. Follow packets across an isometric map, change a setting, and watch what happens.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
     "progress": "{{done}} of {{total}} lessons completed",
@@ -89,7 +89,11 @@
     "requests": "Requests",
     "dns": "DNS",
     "connect": "Connect",
-    "request": "Request"
+    "request": "Request",
+    "latency": "Latency",
+    "transfer": "Transfer",
+    "checks": "Checks passed",
+    "chain": "Chain length"
   },
   "units": {
     "none": "—",
@@ -144,7 +148,9 @@
     "data": "Your data",
     "tcp": "TCP header",
     "ip": "IP header",
-    "eth": "Ethernet frame"
+    "eth": "Ethernet frame",
+    "interca": "Intermediate CA",
+    "rootca": "Root CA"
   },
   "chips": {
     "ttl": "TTL {{n}}",
@@ -177,7 +183,18 @@
     "checking": "checking…",
     "expired": "expired",
     "trusted": "trusted",
-    "encrypted": "encrypted"
+    "encrypted": "encrypted",
+    "macKnown": "MAC known",
+    "macUnknown": "MAC unknown",
+    "asking": "asking…",
+    "sendsChain": "sends chain",
+    "nameOk": "name ok",
+    "signedServer": "signed the server",
+    "inTrustList": "trusted root",
+    "notInList": "unknown root",
+    "nat": "NAT",
+    "block": "own addresses",
+    "firewall": "firewall on"
   },
   "chapters": {
     "getting": {
@@ -195,6 +212,30 @@
     "web": {
       "title": "The secure, fast web",
       "blurb": "How HTTPS keeps secrets, what status codes mean, and why some sites load faster than others."
+    },
+    "more": {
+      "title": "Going further",
+      "blurb": "How a laptop finds the next device on its own network, why a certificate can be trusted, bandwidth versus latency, and why IPv6 exists."
     }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "sources": "Checked against",
+    "newTab": "opens in a new tab"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
+  },
+  "files": {
+    "page": "a web page",
+    "photo": "a photo",
+    "movie": "a movie"
+  },
+  "unitName": {
+    "s": "s",
+    "ms": "ms"
   }
 }

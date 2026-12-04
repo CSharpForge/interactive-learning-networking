@@ -1,0 +1,66 @@
+{
+  "title": "ARP: from address to device",
+  "body": "An IP address says where a packet is going. On your own network the next hop also needs a hardware address. See how your laptop finds it.",
+  "notice": "ARP asks everyone but only one device answers. Once the answer is saved, later packets skip the question.",
+  "controls": {
+    "cached": {
+      "label": "The answer is already saved"
+    }
+  },
+  "steps": {
+    "need": {
+      "short": "Send",
+      "title": "Send a packet to the router",
+      "body": "Your laptop wants to send a packet to its router at 192.168.0.1. The local network delivers frames by hardware (MAC) address, so the laptop needs the router's.",
+      "changed": "Next hop: 192.168.0.1"
+    },
+    "ask": {
+      "short": "Ask",
+      "title": "ARP: who has this address?",
+      "body": "The laptop broadcasts to everyone on the network: who has 192.168.0.1? Every device hears the question, but only the owner will answer.",
+      "changed": "Messages: 1"
+    },
+    "reply": {
+      "short": "Answer",
+      "title": "The router answers directly",
+      "body": "The router replies to the laptop alone and gives its hardware address. On a local network this takes about 2 ms.",
+      "changed": "Time: 2 ms"
+    },
+    "save": {
+      "short": "Remember",
+      "title": "The laptop remembers",
+      "body": "The pair is kept in an ARP cache for a while, so the question does not have to be repeated for every packet.",
+      "changed": "ARP cache: 1 entry"
+    },
+    "cacheHit": {
+      "short": "Cached",
+      "title": "The answer is already saved",
+      "body": "The laptop looks in its ARP cache and finds the router's hardware address, so it asks nothing at all.",
+      "changed": "Messages: 0"
+    },
+    "send": {
+      "short": "Send",
+      "title": "The frame goes out",
+      "body": "The packet is wrapped in a frame addressed to the router's hardware address. To reach a faraway server it still addresses the router, never the server.",
+      "changed": "Frame sent"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Only on your own network",
+      "body": "ARP works inside one local network. To reach something beyond it, the laptop uses ARP to find the default gateway, the router, and the router takes the packet from there."
+    },
+    "b": {
+      "title": "Replaced in IPv6, and easy to fake",
+      "body": "IPv6 uses Neighbor Discovery instead of ARP (RFC 4861). ARP has no authentication, so a device on the same network can send false replies, known as ARP spoofing."
+    }
+  },
+  "quiz": {
+    "q": "Your laptop wants to reach a server on another continent. Whose hardware address does it look up with ARP?",
+    "a": "The server's",
+    "b": "The router's (the default gateway)",
+    "c": "The DNS server's",
+    "answer": "b",
+    "why": "ARP only works on the local network, so the laptop asks for the next hop, the router. Each later hop repeats the idea on its own link."
+  }
+}

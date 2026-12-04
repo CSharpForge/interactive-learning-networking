@@ -50,5 +50,23 @@
       "body": "Opening a connection costs one round trip before the first byte of data: {{total}} ms here. That is why websites reuse connections.",
       "changed": "Handshake: {{total}} ms"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Why starting numbers?",
+      "body": "Each side picks an initial sequence number. They must be chosen so that old, delayed packets from an earlier connection are not mistaken for new ones, and unpredictable numbers also make it harder to forge a connection (RFC 9293)."
+    },
+    "b": {
+      "title": "Retries back off",
+      "body": "RFC 6298 sets the first retransmission timer to 1 second and doubles it after each failed attempt. That is why one lost packet at the start is so noticeable: the wait is huge compared with the 40 ms round trip."
+    }
+  },
+  "quiz": {
+    "q": "A SYN is lost. Why does the connection pause for about a second?",
+    "a": "The server is slow to start",
+    "b": "TCP waits for a retransmission timer before sending the SYN again",
+    "c": "Routers always hold packets for a second",
+    "answer": "b",
+    "why": "TCP cannot tell a lost packet from a slow one, so it waits for a timer (initially 1 second) before retrying."
   }
 }

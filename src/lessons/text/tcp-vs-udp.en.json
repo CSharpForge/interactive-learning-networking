@@ -39,7 +39,7 @@
     "resend": {
       "short": "Resend",
       "title": "The sender resends D3",
-      "body": "Hearing the same ACK again, TCP resends D3 at once. It cost about {{delay}} ms.",
+      "body": "Once the sender decides D3 is missing (usually after three duplicate ACKs, or when a timer runs out), TCP resends D3. It cost about {{delay}} ms.",
       "changed": "Delay: +{{delay}} ms"
     },
     "done": {
@@ -66,5 +66,23 @@
       "body": "Live video, voice calls and games prefer a glitch over a freeze: an old packet is useless by the time it is resent.",
       "changed": "Fast, may drop data"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Fast retransmit",
+      "body": "TCP does not always wait for a timer. After three duplicate ACKs it concludes a segment was lost and resends it right away (RFC 5681), which is much quicker than waiting out the timeout."
+    },
+    "b": {
+      "title": "Reliability can live above UDP",
+      "body": "Many applications build only the reliability they need on top of UDP. QUIC, used by HTTP/3, recovers lost data itself, and DNS simply asks again if no answer comes back."
+    }
+  },
+  "quiz": {
+    "q": "Which suits a live video call better, and why?",
+    "a": "TCP, because it never loses data",
+    "b": "UDP, because a late packet is useless anyway",
+    "c": "TCP, because it is always faster",
+    "answer": "b",
+    "why": "In a live call an old frame is worthless by the time it is resent, so a small glitch is better than a freeze while waiting."
   }
 }

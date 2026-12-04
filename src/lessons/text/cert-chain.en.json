@@ -1,0 +1,60 @@
+{
+  "title": "Who vouches for this certificate?",
+  "body": "A certificate is trusted because someone you already trust signed it. Follow the chain from a server up to a root.",
+  "notice": "If the root is not in the browser's trust list, every certificate below it is rejected, however valid it looks.",
+  "controls": {
+    "trusted": {
+      "label": "The root is in the browser's trust list"
+    }
+  },
+  "steps": {
+    "present": {
+      "short": "Chain",
+      "title": "The server sends its certificate chain",
+      "body": "Along with its own certificate, the server sends the intermediate certificate that signed it. The browser starts checking from there.",
+      "changed": "Certificates received: 2"
+    },
+    "leaf": {
+      "short": "Server",
+      "title": "Check the server's certificate",
+      "body": "The name must match the site you asked for, the dates must be valid, and the signature must come from the intermediate. All three hold.",
+      "changed": "Server certificate: valid"
+    },
+    "inter": {
+      "short": "Middle",
+      "title": "Check the intermediate",
+      "body": "The intermediate certificate is itself signed by a root authority. The browser follows the signature up one more level.",
+      "changed": "Intermediate: signed by a root"
+    },
+    "trusted": {
+      "short": "Trusted",
+      "title": "The root is already trusted",
+      "body": "The root authority is in the list shipped with the browser or the operating system. The chain is complete, so the connection is trusted.",
+      "changed": "Chain: trusted"
+    },
+    "untrusted": {
+      "short": "Rejected",
+      "title": "Nobody here vouches for the root",
+      "body": "The root is not in the trust list, so there is no reason to believe it. The whole chain is rejected and the browser warns you.",
+      "changed": "Chain: not trusted"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Roots live in trust stores",
+      "body": "Your operating system or browser ships a list of trusted root authorities, called a trust store. Roots rarely sign servers directly. Intermediates do the daily work, so a problem with one intermediate does not mean replacing the root."
+    },
+    "b": {
+      "title": "Valid does not mean safe",
+      "body": "A trusted certificate proves you reached the owner of the name, not that the site is honest. Revocation checking is patchy, which is one reason the industry keeps moving toward shorter-lived certificates."
+    }
+  },
+  "quiz": {
+    "q": "Why is a perfectly valid certificate still rejected when its root is unknown?",
+    "a": "Its dates are wrong",
+    "b": "Nothing the browser already trusts vouches for it",
+    "c": "Certificates expire every hour",
+    "answer": "b",
+    "why": "Trust starts from roots the browser already knows. A chain that ends at an unknown root has nothing to anchor it, however well it is signed."
+  }
+}

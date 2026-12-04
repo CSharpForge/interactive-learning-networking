@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import i18n from '../i18n'
 import type { Lesson, Params, Step } from '../story/types'
 import { chapters, lessons } from './index'
+import { SOURCES } from './sources'
+import { transferMs } from './more'
 
 function combos(l: Lesson): Params[] {
   let out: Params[] = [{ ...l.defaults }]
@@ -16,11 +18,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 12 lessons in 4 chapters', () => {
+  it('has unique ids, sequential numbers and 16 lessons in 5 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(12)
-    expect(chapters).toHaveLength(4)
+    expect(lessons).toHaveLength(16)
+    expect(chapters).toHaveLength(5)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -140,5 +142,53 @@ describe('what the lessons teach', () => {
     const base = lastMetric(story('fast-sites', off), 'total')!
     for (const k of ['dnsCache', 'keepAlive', 'cdn']) expect(lastMetric(story('fast-sites', { ...off, [k]: true }), 'total')!, k).toBeLessThan(base)
     expect(lastMetric(story('fast-sites', { ...off, https: false }), 'total')!).toBeLessThan(base)
+  })
+})
+
+describe('lesson depth', () => {
+  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and official sources', (id) => {
+    for (const lng of ['en', 'ar']) {
+      const deeper = i18n.getResource(lng, 'translation', `lessons.${id}.deeper`) as Record<string, { title: string; body: string }>
+      expect(Object.keys(deeper ?? {}).length, `${lng} deeper`).toBeGreaterThanOrEqual(2)
+      const quiz = i18n.getResource(lng, 'translation', `lessons.${id}.quiz`) as Record<string, string>
+      for (const f of ['q', 'a', 'b', 'c', 'answer', 'why']) expect(quiz?.[f]?.trim(), `${lng} quiz.${f}`).toBeTruthy()
+      expect(['a', 'b', 'c']).toContain(quiz.answer)
+    }
+    const en = i18n.getResource('en', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    const ar = i18n.getResource('ar', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    expect(ar.answer, 'same answer in every language').toBe(en.answer)
+    const sources = SOURCES[id] ?? []
+    expect(sources.length).toBeGreaterThanOrEqual(1)
+    for (const s of sources) expect(s.url).toMatch(/^https:\/\//)
+  })
+})
+
+
+describe('new lesson outcomes', () => {
+  const story = (id: string, p: Params) => lessons.find((l) => l.id === id)!.story(p)
+  const metric = (s: Step, id: string) => s.metrics.find((x) => x.id === id)!.n
+
+  it('a cached ARP entry needs no messages', () => {
+    expect(metric(story('arp', { cached: true }).at(-1)!, 'messages')).toBe(0)
+    expect(metric(story('arp', { cached: false }).at(-1)!, 'messages')).toBe(2)
+  })
+
+  it('an unknown root fails the chain, a trusted one completes it', () => {
+    expect(story('cert-chain', { trusted: false }).at(-1)!.key).toBe('untrusted')
+    expect(story('cert-chain', { trusted: true }).at(-1)!.key).toBe('trusted')
+  })
+
+  it('more bandwidth barely helps a small page but speeds up a movie tenfold', () => {
+    const total = (file: string, faster: boolean) => story('bandwidth-latency', { file, faster }).find((s) => s.key === 'total')!.params!.total as number
+    expect(total('page', false) - total('page', true)).toBeLessThan(10)
+    const slow = transferMs('movie', 50_000_000)
+    expect(slow / transferMs('movie', 500_000_000)).toBeCloseTo(10, 5)
+    expect(total('movie', false)).toBeGreaterThan(total('movie', true))
+  })
+
+  it('IPv6 gives every device its own public address, IPv4 shares one', () => {
+    const last = (v6: boolean) => story('ipv6', { ipv6: v6 }).at(-1)!
+    expect(metric(last(true), 'publicIps')).toBe(metric(last(true), 'devices'))
+    expect(metric(last(false), 'publicIps')).toBe(1)
   })
 })

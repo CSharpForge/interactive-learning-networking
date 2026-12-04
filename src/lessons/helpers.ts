@@ -17,6 +17,8 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   auth: { icon: 'server', hue: 'sky' },
   cdn: { icon: 'cloud', hue: 'mint' },
   origin: { icon: 'server', hue: 'peach' },
+  interca: { icon: 'server', hue: 'butter' },
+  rootca: { icon: 'globe', hue: 'violet' },
 }
 
 /** A route scene: node ids in order, a status per node, where the packet is, and what it carries. */

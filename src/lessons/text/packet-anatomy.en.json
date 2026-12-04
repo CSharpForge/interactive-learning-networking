@@ -44,5 +44,23 @@
       "body": "The {{headers}} B of headers are {{overhead}}% of this frame. Bigger payloads waste less, which is why big downloads use the largest packets the network allows.",
       "changed": "Overhead: {{overhead}}%"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Why 1,500 bytes?",
+      "body": "Ethernet normally carries up to 1,500 bytes of payload (the MTU). Subtract 20 bytes for IP and 20 for TCP and you get 1,460 bytes of data per segment, called the MSS."
+    },
+    "b": {
+      "title": "Headers can be longer",
+      "body": "The 58 bytes here assume no extras. An IPv6 header is 40 bytes instead of 20, a VLAN tag adds 4, and TCP options such as timestamps add more."
+    }
+  },
+  "quiz": {
+    "q": "A frame carries 100 bytes of data plus 58 bytes of headers. About what share of it is overhead?",
+    "a": "About 37%",
+    "b": "About 5%",
+    "c": "About 58%",
+    "answer": "a",
+    "why": "58 of 158 bytes is about 37%. Small packets spend a big share on headers; large downloads spend very little."
   }
 }

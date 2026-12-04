@@ -44,5 +44,23 @@
       "body": "The server answers with its own packet. It has a fresh TTL, so the way back works too.",
       "changed": "Reply received"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "IPv6 uses an honest name",
+      "body": "IPv6 renamed the field Hop Limit, because that is exactly what it counts. The idea is the same: each router subtracts one and drops the packet at zero (RFC 8200)."
+    },
+    "b": {
+      "title": "How traceroute works",
+      "body": "Traceroute sends packets with TTL 1, then 2, then 3, and records who answers with ICMP time exceeded. Some routers do not answer, which is why a traceroute can show gaps."
+    }
+  },
+  "quiz": {
+    "q": "What does a router do when a packet's TTL reaches 0?",
+    "a": "Forwards it faster",
+    "b": "Drops it and may send back an ICMP time-exceeded message",
+    "c": "Resets the TTL to 64",
+    "answer": "b",
+    "why": "Dropping the packet stops lost traffic from circling forever. The ICMP message is what traceroute listens for."
   }
 }

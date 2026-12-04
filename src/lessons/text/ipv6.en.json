@@ -1,0 +1,72 @@
+{
+  "title": "Why IPv6 exists",
+  "body": "IPv4 ran short of addresses, so whole homes share one. See how IPv6 changes that.",
+  "notice": "IPv6 can give every device its own public address, but your router's firewall still decides what may reach it.",
+  "controls": {
+    "ipv6": {
+      "label": "Use IPv6"
+    }
+  },
+  "steps": {
+    "many": {
+      "short": "Devices",
+      "title": "{{n}} devices want the internet",
+      "body": "A phone, laptop, TV, camera and more all want to be online. Each needs an address that works on the public internet.",
+      "changed": "Devices: {{n}}"
+    },
+    "one": {
+      "short": "IPv4",
+      "title": "Your provider gives you one address",
+      "body": "With IPv4 a home usually receives a single public address, because there are not enough to hand out more.",
+      "changed": "Public addresses: 1"
+    },
+    "limit": {
+      "short": "Shortage",
+      "title": "IPv4 addresses are 32 bits",
+      "body": "That allows about 4.3 billion addresses in total, fewer than the devices in the world. NAT lets all {{n}} devices hide behind one.",
+      "changed": "NAT shares 1 address"
+    },
+    "shared": {
+      "short": "Side effects",
+      "title": "It works, with trade-offs",
+      "body": "NAT stretched IPv4 for decades. The cost: devices behind it are not directly reachable, and the router keeps a table entry for every conversation.",
+      "changed": "{{n}} devices, 1 address"
+    },
+    "block": {
+      "short": "IPv6",
+      "title": "Your provider gives you a block",
+      "body": "With IPv6 the provider hands your home a whole block of addresses, and each device takes its own.",
+      "changed": "Public addresses: {{n}}"
+    },
+    "direct": {
+      "short": "Direct",
+      "title": "Each device is directly reachable",
+      "body": "No translation is needed: packets go straight to the right device. Reachable does not mean open, though. The router's firewall still decides what may come in.",
+      "changed": "No NAT table needed"
+    },
+    "size": {
+      "short": "Size",
+      "title": "128 bits is enormous",
+      "body": "An IPv6 address is 128 bits long, about 3.4 × 10^38 addresses in all. Running out is not a realistic worry.",
+      "changed": "Address size: 128 bits"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Addresses in numbers",
+      "body": "IPv4 addresses are 32 bits, about 4.3 billion in all. IPv6 addresses are 128 bits. RFC 8200 describes this as the main change: it increases the address size from 32 bits to 128 bits."
+    },
+    "b": {
+      "title": "Reachable is not open",
+      "body": "RFC 6092 recommends that home routers handling IPv6 block unsolicited incoming connections by default. Dropping NAT does not mean dropping protection."
+    }
+  },
+  "quiz": {
+    "q": "With IPv6 every device has a public address. Can anyone on the internet connect to your laptop by default?",
+    "a": "Yes, always",
+    "b": "Not by default: the router's firewall decides what may come in",
+    "c": "Only if NAT is switched on",
+    "answer": "b",
+    "why": "A public address makes a device reachable in principle. Whether a connection is actually allowed is the firewall's decision, and home routers block unsolicited connections by default."
+  }
+}

@@ -80,5 +80,23 @@
       "body": "Codes starting with 5 blame the server. Trying again later may help, and the site's owners need to fix it.",
       "changed": "Class: server error"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Methods carry meaning",
+      "body": "GET is meant to be safe: it should only read, never change anything on the server. POST, PUT and DELETE are for changes, and RFC 9110 also defines which methods are idempotent, meaning repeating them has the same effect as doing them once."
+    },
+    "b": {
+      "title": "Redirects come in kinds",
+      "body": "301 and 308 mean the move is permanent, 302 and 307 temporary. 307 and 308 keep the original method, while browsers have long turned a POST into a GET after 301 or 302."
+    }
+  },
+  "quiz": {
+    "q": "A request returns 404. Which class of problem does the first digit point to?",
+    "a": "The server (5xx)",
+    "b": "The request or client side (4xx)",
+    "c": "A permanent redirect (3xx)",
+    "answer": "b",
+    "why": "4xx codes say the request cannot be satisfied as sent: wrong address, missing login or no permission. 5xx would mean the server itself failed."
   }
 }

@@ -51,5 +51,23 @@
       "body": "The refusal is quick and polite. A firewall would instead drop the packet silently, which is why some servers just seem to hang.",
       "changed": "0 deliveries"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Well-known ports",
+      "body": "IANA assigns port numbers. For example 80 is HTTP, 443 HTTPS, 22 SSH, 25 SMTP and 5432 PostgreSQL. Ports 0 to 1023 are system ports, 1024 to 49151 registered ports, and the rest are dynamic."
+    },
+    "b": {
+      "title": "Clients use ports too",
+      "body": "Your browser opens each connection from a temporary source port, so replies know which program to return to. A connection is identified by four things together: source address and port, destination address and port."
+    }
+  },
+  "quiz": {
+    "q": "A packet arrives for a port where no program is listening. What does the computer normally do?",
+    "a": "Hands it to the first app it finds",
+    "b": "Refuses it, for TCP with a reset",
+    "c": "Opens the port for it",
+    "answer": "b",
+    "why": "With nobody listening, the operating system rejects the connection attempt. A firewall might instead silently drop it."
   }
 }

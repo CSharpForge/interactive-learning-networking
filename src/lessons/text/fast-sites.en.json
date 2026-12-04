@@ -50,7 +50,7 @@
     "tls": {
       "short": "TLS",
       "title": "Set up encryption",
-      "body": "TLS needs one more round trip ({{tls}} ms) before any request can be sent securely.",
+      "body": "TLS 1.3 needs one more round trip ({{tls}} ms) before any request can be sent securely. (Older TLS 1.2 needed two.)",
       "changed": "TLS: {{tls}} ms"
     },
     "tlsReused": {
@@ -71,5 +71,23 @@
       "body": "Total time to the first byte: {{total}} ms. Every toggle you turned on removed part of that.",
       "changed": "Total: {{total}} ms"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Each handshake is a round trip",
+      "body": "TCP costs one round trip and TLS 1.3 one more (TLS 1.2 needed two). QUIC, the transport under HTTP/3, combines transport and TLS 1.3 setup, so a brand-new connection costs one round trip in total."
+    },
+    "b": {
+      "title": "Reuse beats raw speed",
+      "body": "Persistent connections let many requests share one connection, and HTTP/2 multiplexes several requests at once over it. Skipping a handshake saves more time than a faster network usually does."
+    }
+  },
+  "quiz": {
+    "q": "Which change saves a whole round trip on every request after the first?",
+    "a": "A bigger monitor",
+    "b": "Reusing the connection that is already open",
+    "c": "A longer URL",
+    "answer": "b",
+    "why": "An open, already-encrypted connection needs no new TCP or TLS handshake, so the request goes out immediately."
   }
 }

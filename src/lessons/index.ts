@@ -3,6 +3,7 @@ import { dhcp, dns, nat } from './names'
 import { handshake, ports, tcpVsUdp } from './delivery'
 import { hopsAndTtl, packetAnatomy, webJourney } from './getting'
 import { fastSites, http, tls } from './web'
+import { arp, bandwidthLatency, certChain, ipv6 } from './more'
 
 export { TOPIC } from './topic'
 
@@ -11,6 +12,7 @@ export const chapters: Chapter[] = [
   { id: 'names', lessons: [dhcp, dns, nat] },
   { id: 'delivery', lessons: [handshake, ports, tcpVsUdp] },
   { id: 'web', lessons: [tls, http, fastSites] },
+  { id: 'more', lessons: [arp, certChain, bandwidthLatency, ipv6] },
 ]
 
 export interface NumberedLesson extends Lesson {

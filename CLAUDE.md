@@ -6,7 +6,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Topic: networking. Live at https://networking.visualizedalgorithms.org. Route topic id: `networking`.
 - Accent color: blue (`--accent` in `src/styles/tokens.css`, light + dark values).
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- 12 lessons in 4 chapters (see `src/lessons/index.ts`):
+- 16 lessons in 5 chapters (see `src/lessons/index.ts`):
   1. Getting connected: the journey of a web request (server near/far), hops and TTL (TTL slider),
      what is inside a packet (payload slider).
   2. Names and addresses: DHCP (renew toggle), DNS (cache toggle), NAT (devices slider).

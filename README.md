@@ -1,6 +1,6 @@
 # Networking, interactive
 
-Twelve short, visual lessons that teach how networks work, in English and Arabic. Follow a
+Sixteen short, visual lessons that teach how networks work, in English and Arabic. Follow a
 packet across an isometric map, watch two computers shake hands, look inside a packet, and
 change a setting (TTL, packet loss, a cached DNS answer, an expired certificate...) to see what happens.
 
