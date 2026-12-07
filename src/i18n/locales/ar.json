@@ -237,5 +237,10 @@
   "unitName": {
     "s": "ث",
     "ms": "م.ث"
+  },
+  "footer": {
+    "openSource": "مجاني ومفتوح المصدر.",
+    "license": "رخصة MIT",
+    "source": "الشيفرة المصدرية على GitHub"
   }
 }
