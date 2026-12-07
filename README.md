@@ -4,7 +4,44 @@ Sixteen short, visual lessons that teach how networks work, in English and Arabi
 packet across an isometric map, watch two computers shake hands, look inside a packet, and
 change a setting (TTL, packet loss, a cached DNS answer, an expired certificate...) to see what happens.
 
-Live: https://networking.visualizedalgorithms.org
+**[Try it live →](https://networking.visualizedalgorithms.org)**
+
+![First lesson of Networking, interactive: an interactive diagram next to step-by-step notes](docs/screenshot-lesson.png)
+
+## What you'll learn
+
+**1. Getting connected**
+
+1. The journey of a web request
+2. Hops and TTL
+3. What is inside a packet
+
+**2. Names and addresses**
+
+4. Getting an address (DHCP)
+5. How DNS finds a name
+6. Many devices, one address
+
+**3. Reliable delivery**
+
+7. The TCP handshake
+8. Ports: the right app
+9. TCP or UDP?
+
+**4. The secure, fast web**
+
+10. The TLS handshake
+11. HTTP: request and response
+12. Why sites feel fast
+
+**5. Going further**
+
+13. ARP: from address to device
+14. Who vouches for this certificate?
+15. Bandwidth or latency?
+16. Why IPv6 exists
+
+![Course overview with all 16 lessons](docs/screenshot-overview.png)
 
 ## Stack
 
