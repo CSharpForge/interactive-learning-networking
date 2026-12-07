@@ -7,7 +7,7 @@ describe('App', () => {
   beforeEach(() => {
     window.scrollTo = () => {}
     window.localStorage.clear()
-    window.location.hash = ''
+    window.history.replaceState(null, '', '/')
   })
   afterEach(cleanup)
 
@@ -16,8 +16,8 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'How networks really work' })).toBeTruthy()
   })
 
-  it('shows lesson 1 from the hash', () => {
-    window.location.hash = '#/networking/1'
+  it('shows lesson 1 from the path', () => {
+    window.history.replaceState(null, '', '/lessons/1/')
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: 'The journey of a web request' })).toBeTruthy()
   })
@@ -31,14 +31,14 @@ describe('App', () => {
     expect(menu.queryByRole('link', { hidden: true, name: /TCP or UDP/ })).toBeNull()
   })
 
-  it('shows the requested lesson from the hash', () => {
-    window.location.hash = '#/networking/2'
+  it('shows the requested lesson from the path', () => {
+    window.history.replaceState(null, '', '/lessons/2/')
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: 'Hops and TTL' })).toBeTruthy()
   })
 
   it('handles an unknown lesson', () => {
-    window.location.hash = '#/networking/99'
+    window.history.replaceState(null, '', '/lessons/99/')
     render(<App />)
     expect(screen.getByText(/doesn't exist/)).toBeTruthy()
   })
