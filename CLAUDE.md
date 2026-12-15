@@ -20,3 +20,6 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Lint is ESLint on purpose: `oxlint` crashes on CPUs without AVX2. TypeScript is pinned to 6.0.x
   because typescript-eslint does not support 7 yet.
 - Deploy: see the runbook in `../CLAUDE.md` (container `ila-networking` on 192.168.0.200 behind NPM).
+
+## Books
+Lessons are based on: Computer Networking: A Top-Down Approach, 9th edition (Kurose & Ross). See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".

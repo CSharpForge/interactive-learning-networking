@@ -40,9 +40,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A middlebox",
+      "body": "Kurose & Ross cover NAT with IPv4 addressing in chapter 4 (section 4.3), and return to it in section 4.5 as a middlebox: a device in the path that does more than forward packets, which is why NAT bends the original end-to-end design of the Internet."
+    },
     "a": {
       "title": "Private ranges",
-      "body": "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use. Routers on the public internet do not forward them, which is why every home can reuse the same ones."
+      "body": "Three ranges are reserved for private use: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Routers on the public internet do not forward them, which is why every home can reuse the same ones."
     },
     "b": {
       "title": "NAT is not a firewall",

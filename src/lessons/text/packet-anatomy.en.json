@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Layers and encapsulation",
+      "body": "Kurose & Ross introduce protocol layers in chapter 1 (section 1.5): each layer takes what the layer above hands it and wraps it with its own header, and the receiver unwraps the layers in reverse. The IP header fields come back in detail in chapter 4."
+    },
     "a": {
       "title": "Why 1,500 bytes?",
       "body": "Ethernet normally carries up to 1,500 bytes of payload (the MTU). Subtract 20 bytes for IP and 20 for TCP and you get 1,460 bytes of data per segment, called the MSS."

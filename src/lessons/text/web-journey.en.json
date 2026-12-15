@@ -56,6 +56,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A network of networks",
+      "body": "Kurose & Ross describe the Internet in chapter 1 (section 1.3) as a network of networks: access ISPs joined through regional and tier-1 ISPs, peering points and content providers. Chapter 5 (section 5.4) shows how BGP picks paths between them, and chapter 6 closes with a day in the life of a web page request."
+    },
     "a": {
       "title": "Distance sets a floor",
       "body": "Light in optical fibre travels at roughly two thirds of its speed in a vacuum, about 200,000 km per second. Every 1,000 km therefore adds about 5 ms each way, before any equipment adds its own delay."

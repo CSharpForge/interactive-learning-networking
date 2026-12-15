@@ -82,6 +82,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "The web, one section",
+      "body": "Kurose & Ross cover the Web and HTTP in chapter 2 (section 2.2): request and response messages, why HTTP itself is stateless, how cookies add state on top, web caching and HTTP/2."
+    },
     "a": {
       "title": "Methods carry meaning",
       "body": "GET is meant to be safe: it should only read, never change anything on the server. POST, PUT and DELETE are for changes, and RFC 9110 also defines which methods are idempotent, meaning repeating them has the same effect as doing them once."

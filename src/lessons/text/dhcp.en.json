@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Part of a bigger story",
+      "body": "Kurose & Ross treat getting an address as part of IPv4 addressing in chapter 4 (section 4.3). Chapter 6 ends with \"a day in the life of a web page request\", which follows a laptop from plugging in, through DHCP, ARP and DNS, to fetching a page."
+    },
     "a": {
       "title": "Renewal starts early",
       "body": "A client does not wait for the lease to run out. RFC 2131 sets the renewal time (T1) to half the lease by default, and a second, rebinding time (T2) at 87.5%, when it will ask any server."

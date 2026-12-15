@@ -68,9 +68,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Reliability built step by step",
+      "body": "Kurose & Ross build a reliable transfer protocol from scratch in chapter 3 (section 3.4), adding checksums, acknowledgements, sequence numbers and timers one problem at a time, before showing how TCP uses the same ideas (3.5). UDP (3.3) is the thin alternative: little more than ports and a checksum."
+    },
     "a": {
       "title": "Fast retransmit",
-      "body": "TCP does not always wait for a timer. After three duplicate ACKs it concludes a segment was lost and resends it right away (RFC 5681), which is much quicker than waiting out the timeout."
+      "body": "TCP does not always wait for a timer. After three duplicate ACKs it concludes a segment was lost and resends it right away, which is much quicker than waiting out the timeout."
     },
     "b": {
       "title": "Reliability can live above UDP",

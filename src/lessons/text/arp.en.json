@@ -46,13 +46,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Two kinds of address",
+      "body": "Kurose & Ross cover switched local networks in chapter 6 (section 6.4): link-layer (MAC) addresses, ARP, Ethernet, switches and VLANs. A host needs both addresses, and ARP translates an IP address into a MAC address, but only for hosts on the same subnet."
+    },
     "a": {
       "title": "Only on your own network",
       "body": "ARP works inside one local network. To reach something beyond it, the laptop uses ARP to find the default gateway, the router, and the router takes the packet from there."
     },
     "b": {
       "title": "Replaced in IPv6, and easy to fake",
-      "body": "IPv6 uses Neighbor Discovery instead of ARP (RFC 4861). ARP has no authentication, so a device on the same network can send false replies, known as ARP spoofing."
+      "body": "IPv6 uses Neighbor Discovery instead of ARP. ARP has no authentication, so a device on the same network can send false replies, known as ARP spoofing."
     }
   },
   "quiz": {

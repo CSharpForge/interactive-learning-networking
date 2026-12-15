@@ -46,9 +46,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "The datagram and its error reports",
+      "body": "Kurose & Ross describe the IP datagram and its fields, the time-to-live among them, in chapter 4 (section 4.3). ICMP, which routers use to report problems such as a TTL that ran out, gets its own section in chapter 5 (section 5.6)."
+    },
     "a": {
       "title": "IPv6 uses an honest name",
-      "body": "IPv6 renamed the field Hop Limit, because that is exactly what it counts. The idea is the same: each router subtracts one and drops the packet at zero (RFC 8200)."
+      "body": "IPv6 renamed the field Hop Limit, because that is exactly what it counts. The idea is the same: each router subtracts one and drops the packet at zero."
     },
     "b": {
       "title": "How traceroute works",

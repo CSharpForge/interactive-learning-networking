@@ -70,13 +70,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Security as a network topic",
+      "body": "Kurose & Ross cover security in computer networks in chapter 8: confidentiality, integrity and authentication, then how protocols such as TLS combine them. The ninth edition adds coverage of TLS 1.3."
+    },
     "a": {
       "title": "Modern TLS needs one round trip",
       "body": "TLS 1.3 finishes its handshake in one round trip and uses ephemeral (EC)DHE key exchange. Because the keys are temporary, someone who steals the server's key later cannot decrypt traffic they recorded earlier. This is called forward secrecy (RFC 8446)."
     },
     "b": {
       "title": "A chain of trust",
-      "body": "A server sends its certificate and any intermediate certificates. The browser checks each signature up the chain to a root it already trusts, plus the name and the validity dates (RFC 5280)."
+      "body": "A server sends its certificate and any intermediate certificates. The browser checks each signature up the chain to a root it already trusts, plus the name and the validity dates."
     }
   },
   "quiz": {

@@ -52,13 +52,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A long transition",
+      "body": "Kurose & Ross cover IPv6 alongside IPv4 in chapter 4 (section 4.3): why a larger address space was needed, how the header was simplified, and why moving over takes so long, since IPv4 and IPv6 must run side by side, for example by tunnelling one inside the other."
+    },
     "a": {
       "title": "Addresses in numbers",
       "body": "IPv4 addresses are 32 bits, about 4.3 billion in all. IPv6 addresses are 128 bits. RFC 8200 describes this as the main change: it increases the address size from 32 bits to 128 bits."
     },
     "b": {
       "title": "Reachable is not open",
-      "body": "RFC 6092 recommends that home routers handling IPv6 block unsolicited incoming connections by default. Dropping NAT does not mean dropping protection."
+      "body": "The recommended security defaults for home routers that handle IPv6 block unsolicited incoming connections. Dropping NAT does not mean dropping protection."
     }
   },
   "quiz": {

@@ -53,6 +53,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Multiplexing and demultiplexing",
+      "body": "Kurose & Ross call this multiplexing and demultiplexing (chapter 3, section 3.2): the sender gathers data from many sockets into one stream of segments, and the receiver uses port numbers to hand each segment to the right socket. UDP looks only at the destination port; TCP uses all four values."
+    },
     "a": {
       "title": "Well-known ports",
       "body": "IANA assigns port numbers. For example 80 is HTTP, 443 HTTPS, 22 SSH, 25 SMTP and 5432 PostgreSQL. Ports 0 to 1023 are system ports, 1024 to 49151 registered ports, and the rest are dynamic."

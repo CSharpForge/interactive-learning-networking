@@ -73,6 +73,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "From HTTP/2 to QUIC",
+      "body": "Kurose & Ross cover persistent connections and HTTP/2 in the web section of chapter 2 (section 2.2). The ninth edition adds HTTP/3 and QUIC to chapter 2 and finishes QUIC in chapter 3, once reliable transfer and congestion control have been explained."
+    },
     "a": {
       "title": "Each handshake is a round trip",
       "body": "TCP costs one round trip and TLS 1.3 one more (TLS 1.2 needed two). QUIC, the transport under HTTP/3, combines transport and TLS 1.3 setup, so a brand-new connection costs one round trip in total."

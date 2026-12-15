@@ -64,6 +64,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A distributed database",
+      "body": "Kurose & Ross give DNS its own section in chapter 2 (section 2.4) as an application-layer service that other applications depend on. They explain why it is a distributed, hierarchical database of root, top-level-domain and authoritative servers instead of one central server, which could not scale and would be a single point of failure."
+    },
     "a": {
       "title": "Every answer has a time to live",
       "body": "Each DNS record carries a TTL in seconds telling resolvers how long they may cache it. A low TTL lets you move a site quickly; a high one saves lookups."
@@ -74,7 +78,7 @@
     },
     "c": {
       "title": "A made-up address on purpose",
-      "body": "The lesson uses 203.0.113.7, an address that RFC 5737 reserves for documentation, so it never points at a real machine."
+      "body": "The lesson uses 203.0.113.7, from a block set aside for documentation, so it never points at a real machine."
     }
   },
   "quiz": {

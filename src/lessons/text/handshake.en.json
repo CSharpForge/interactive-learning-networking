@@ -52,13 +52,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Connection, round trip, timeout",
+      "body": "Kurose & Ross cover the TCP connection in chapter 3 (section 3.5): how the three-way handshake sets it up, how TCP estimates the round-trip time from its own measurements, and how it sets the retransmission timeout from that estimate."
+    },
     "a": {
       "title": "Why starting numbers?",
       "body": "Each side picks an initial sequence number. They must be chosen so that old, delayed packets from an earlier connection are not mistaken for new ones, and unpredictable numbers also make it harder to forge a connection (RFC 9293)."
     },
     "b": {
       "title": "Retries back off",
-      "body": "RFC 6298 sets the first retransmission timer to 1 second and doubles it after each failed attempt. That is why one lost packet at the start is so noticeable: the wait is huge compared with the 40 ms round trip."
+      "body": "TCP's standard retransmission timer starts at 1 second and doubles after each failed attempt. That is why one lost packet at the start is so noticeable: the wait is huge compared with the 40 ms round trip."
     }
   },
   "quiz": {

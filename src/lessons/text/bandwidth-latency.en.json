@@ -48,6 +48,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Four kinds of delay",
+      "body": "Kurose & Ross split the delay at each hop into four parts in chapter 1 (section 1.4): processing, queuing, transmission (the packet size divided by the link rate) and propagation (the distance divided by the signal speed). More bandwidth shrinks only the transmission part."
+    },
     "a": {
       "title": "Latency has a physical floor",
       "body": "Light in fibre covers about 1,000 km in 5 ms. More bandwidth cannot change that, but a nearby copy of the content (a CDN) or reusing an open connection can."

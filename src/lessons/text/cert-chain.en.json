@@ -40,6 +40,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Binding a key to a name",
+      "body": "Kurose & Ross explain public-key certification in chapter 8: a certificate authority checks who someone is and signs a certificate that binds their public key to their name. That signature is what lets a browser trust a key it has never seen before."
+    },
     "a": {
       "title": "Roots live in trust stores",
       "body": "Your operating system or browser ships a list of trusted root authorities, called a trust store. Roots rarely sign servers directly. Intermediates do the daily work, so a problem with one intermediate does not mean replacing the root."
