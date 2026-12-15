@@ -61,7 +61,8 @@
     "route": "Isometric map of a network path: each block is a device and a marker shows where the packet is.",
     "fleet": "Isometric map of one device connected to several others, with lanes showing where packets go.",
     "sequence": "Diagram of two computers with arrows showing the messages they send each other, in order.",
-    "stack": "Stack of slabs showing the protocol layers wrapped around the data."
+    "stack": "Stack of slabs showing the protocol layers wrapped around the data.",
+    "tree": "Outline of a tree of objects: each row is one object, indented under the one that contains it."
   },
   "metrics": {
     "hops": "Hops",

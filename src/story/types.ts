@@ -44,7 +44,15 @@ export interface SequenceState {
 export interface StackLayer { id: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
 export interface StackState { kind: 'stack'; layers: StackLayer[] }
 
-export type SceneState = RouteState | FleetState | SequenceState | StackState
+/** A tree drawn as an outline: one node per row, indented under its parent, names to the right. */
+export interface TreeNode { id: string; parent: string | null; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
+export interface TreeState {
+  kind: 'tree'
+  /** Nodes in display order (each parent before its children). */
+  nodes: TreeNode[]
+}
+
+export type SceneState = RouteState | FleetState | SequenceState | StackState | TreeState
 
 export interface Step {
   /** Unique within a story (React key). */
